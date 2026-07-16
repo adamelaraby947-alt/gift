@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رسالة خاصة لمروه 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Reem+Kufi:wght@500&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* خلفية بينك أغمق مع تأثير إضاءة درامي مسلط في المنتصف (Spotlight) */
+        body {
+            background: radial-gradient(circle, #5c2030 0%, #2b0b14 100%);
+            font-family: 'Cairo', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* جزيئات إضاءة خافتة متساقطة (دخان أو نجوم درامية) */
+        .star {
+            position: absolute;
+            background-color: rgba(255, 182, 193, 0.4);
+            border-radius: 50%;
+            animation: floatStars 12s linear infinite;
+            pointer-events: none;
+            filter: blur(1px);
+        }
+
+        @keyframes floatStars {
+            0% { transform: translateY(105vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            width: 90%;
+            max-width: 600px;
+            perspective: 1200px;
+        }
+
+        /* شاشة اللفافة المغلقة */
+        #gift-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 1s ease;
+        }
+
+        .gift-title {
+            font-size: 1.8rem;
+            color: #ffb3c6;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(255, 179, 198, 0.5);
+            font-weight: bold;
+        }
+
+        /* شكل اللفافة الورقية المغلقة */
+        .scroll-closed {
+            width: 180px;
+            height: 80px;
+            background: linear-gradient(to bottom, #f4e3b1, #d2b48c, #f4e3b1);
+            border-radius: 20px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+            cursor: pointer;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 2px solid #8b5a2b;
+        }
+
+        /* المقابض الخشبية على الأطراف */
+        .scroll-closed::before, .scroll-closed::after {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 100px;
+            background: linear-gradient(to right, #5c3a21, #8b5a2b, #5c3a21);
+            top: -10px;
+            border-radius: 5px;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+        }
+        .scroll-closed::before { left: -10px; }
+        .scroll-closed::after { right: -10px; }
+
+        /* شريطة الستان الحمراء الرابطة اللفافة */
+        .ribbon {
+            position: absolute;
+            width: 35px;
+            height: 100%;
+            background-color: #a30000;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 8px rgba(0,0,0,0.3);
+        }
+
+        .ribbon-bow {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #a30000;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .scroll-closed:hover {
+            transform: scale(1.08) rotate(-2deg);
+            box-shadow: 0 20px 40px rgba(255, 179, 198, 0.3);
+        }
+
+        /* زر الفتح */
+        .open-btn {
+            background: linear-gradient(135deg, #c92a42, #801426);
+            color: #ffe5ec;
+            border: 1px solid #ff85a1;
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            font-family: 'Cairo', sans-serif;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .open-btn:hover {
+            background: linear-gradient(135deg, #e03a55, #9c1d33);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(197, 42, 66, 0.5);
+        }
+
+        /* شاشة اللفافة المفرودة (الرسالة) */
+        #message-screen {
+            display: none;
+            background: linear-gradient(to bottom, #faf0d7 0%, #f4e3b1 100%);
+            padding: 40px 30px;
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(139, 90, 43, 0.15);
+            max-height: 85vh;
+            overflow-y: auto;
+            border-left: 15px solid #8b5a2b;
+            border-right: 15px solid #8b5a2b;
+            position: relative;
+            transform-origin: top center;
+            animation: unrollScroll 1.5s cubic-bezier(0.1, 1, 0.1, 1) forwards;
+            opacity: 0;
+        }
+
+        /* أنيميشن فرد اللفافة الدرامي */
+        @keyframes unrollScroll {
+            0% { transform: scaleY(0.01); opacity: 0; }
+            100% { transform: scaleY(1); opacity: 1; }
+        }
+
+        .name-header {
+            font-family: 'Reem Kufi', sans-serif;
+            font-size: 2.5rem;
+            color: #801426;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 1px rgba(255,255,255,0.8);
+            border-bottom: 2px dashed #8b5a2b;
+            padding-bottom: 10px;
+        }
+
+        /* نص الرسالة الكاتب */
+        .message-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #2b1b11;
+            text-align: right;
+            white-space: pre-line;
+            font-weight: 500;
+        }
+
+        .signature {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #801426;
+            text-align: left;
+            margin-top: 30px;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            border-top: 1px dashed #8b5a2b;
+            padding-top: 15px;
+        }
+
+        /* ستايل مخصص للـ Scrollbar ليتناسب مع شكل الورق القديم */
+        #message-screen::-webkit-scrollbar {
+            width: 6px;
+        }
+        #message-screen::-webkit-scrollbar-track {
+            background: #faf0d7;
+        }
+        #message-screen::-webkit-scrollbar-thumb {
+            background: #8b5a2b;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- مشغل الصوت الخفي -->
+    <audio id="bg-music" src="music.mp3" preload="auto"></audio>
+
+    <!-- شاشة اللفافة المغلقة -->
+    <div class="container" id="gift-screen">
+        <h1 class="gift-title">🎁 هدية خاصة لمروه</h1>
+        <div class="scroll-closed" onclick="openGift()">
+            <div class="ribbon"></div>
+            <div class="ribbon-bow"></div>
+        </div>
+        <button class="open-btn" onclick="openGift()">💖 افتحي الهدية</button>
+    </div>
+
+    <!-- شاشة اللفافة المفرودة -->
+    <div class="container" id="message-screen">
+        <h1 class="name-header"> الي مروه </h1>
+        <div class="message-text" id="typed-text"></div>
+        <div class="signature" id="sig">🤍 أخوكي... ادم</div>
+    </div>
+
+    <script>
+        // إنشاء جزيئات ضوئية متساقطة بالخلفية لإعطاء طابع درامي
+        function createDramaticGlow() {
+            const body = document.body;
+            for (let i = 0; i < 30; i++) {
+                let star = document.createElement('div');
+                star.classList.add('star');
+                star.style.width = Math.random() * 6 + 3 + 'px';
+                star.style.height = star.style.width;
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.animationDelay = Math.random() * 10 + 's';
+                body.appendChild(star);
+            }
+        }
+        createDramaticGlow();
+
+        // تأثير تناثر القلوب عند الفتح
+        function burstHearts() {
+            for (let i = 0; i < 25; i++) {
+                let heart = document.createElement('div');
+                heart.innerHTML = '💖';
+                heart.style.position = 'absolute';
+                heart.style.fontSize = Math.random() * 15 + 15 + 'px';
+                heart.style.left = '50%';
+                heart.style.top = '50%';
+                heart.style.pointerEvents = 'none';
+                heart.style.zIndex = '100';
+                heart.style.transition = 'all 1.8s cubic-bezier(0.1, 0.8, 0.3, 1)';
+                document.body.appendChild(heart);
+
+                const angle = Math.random() * Math.PI * 2;
+                const velocity = Math.random() * 180 + 80;
+                const x = Math.cos(angle) * velocity;
+                const y = Math.sin(angle) * velocity;
+
+                setTimeout(() => {
+                    heart.style.transform = `translate(${x}px, ${y}px) scale(0)`;
+                    heart.style.opacity = '0';
+                }, 50);
+
+                setTimeout(() => heart.remove(), 1850);
+            }
+        }
+
+        const message = `إلى أختي الحبيبة.. ❤️
+
+وخلاص يا أختي وصلتي لنهاية رحلة تالتة ثانوي، الرحلة اللي كان فيها تعب وسهر وضغط وأيام صعبة، ويمكن لحظات حسيتِ فيها إنك مش قادرة تكملي، لكن الحمد لله وصلتي للنهاية. أنا فخور بيكي جدًا، لأنك عملتي اللي عليكي واجتهدتي بكل اللي تقدري عليه، وده في حد ذاته نجاح كبير.
+
+دلوقتي مفيش داعي لأي خوف أو قلق، لأن اللي كان بإيدك عملتيه، والباقي كله عند ربنا سبحانه وتعالى، وهو أرحم بينا من نفسنا، ومش هيضيع تعبك أبدًا. إن شاء الله ربنا يكتبلك الخير، ولو كان الخير في اللي نفسك فيه هتشوفيه، ولو كتبلك حاجة مختلفة فاعرفي إنها أكيد الأحسن ليكي.
+
+عايزك تفتكري إن النتيجة مجرد مرحلة في حياتك، لكنها أبدًا مش اللي بتحدد قيمتك ولا مستقبلك كله. قيمتك في تعبك واجتهادك وأخلاقك، ودي حاجات محدش يقدر ياخدها منك.
+
+ربنا يفرح قلبك يوم النتيجة، ويحققلك كل اللي بتتمنيه، ويجعل تعب الأيام اللي فاتت سبب في فرحة كبيرة تنسيكي كل لحظة تعب. وربنا يرزقك التوفيق في كل خطوة جاية من حياتك.
+
+بحبك جدًا، وفخور إن عندي أخت زيك، وربنا يديمك نعمة في حياتي ويحفظك ويكتبلك كل خير. 🤍🌹`;
+
+        let index = 0;
+        const speed = 45; // سرعة الكتابة
+
+        function typeWriter() {
+            if (index < message.length) {
+                document.getElementById("typed-text").innerHTML += message.charAt(index);
+                index++;
+                const msgScreen = document.getElementById("message-screen");
+                msgScreen.scrollTop = msgScreen.scrollHeight;
+                setTimeout(typeWriter, speed);
+            } else {
+                const sig = document.getElementById("sig");
+                sig.style.opacity = "1";
+            }
+        }
+
+        function openGift() {
+            // 1. تشغيل الأغنية بالتزامن مع الفتح
+            const music = document.getElementById("bg-music");
+            music.play().catch(error => {
+                console.log("تم كتم الصوت تلقائياً بسبب سياسة المتصفح.");
+            });
+
+            // 2. تناثر القلوب
+            burstHearts();
+
+            // 3. إخفاء اللفافة المغلقة وفرد الورقة الدرامية
+            const giftScreen = document.getElementById("gift-screen");
+            const messageScreen = document.getElementById("message-screen");
+
+            giftScreen.style.transform = "scale(0.8)";
+            giftScreen.style.opacity = "0";
+            
+            setTimeout(() => {
+                giftScreen.style.display = "none";
+                messageScreen.style.display = "block";
+                
+                // 4. بدء تأثير الكتابة بعد فرد الورقة تماماً
+                setTimeout(typeWriter, 1200);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
